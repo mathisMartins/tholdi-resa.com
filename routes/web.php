@@ -19,14 +19,15 @@ use App\Http\Controllers\ReservationController;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})-> name('r-accueil');
+
 Route::post('/authentification', [AuthentificationController::class, 'authentificationCompteUtilisateur'])
         ->name('r-authentification');
 
 Route::get('/deconnexion', [AuthentificationController::class, 'deconnexion'])
         ->name('r-deconnexion');
 
-Route::group(['prefix' => 'reservation'], function () {
+Route::group(['prefix' => 'reservation','middleware'=>['verify.propel.authentification']], function () {
     Route::get('saisirReservation', [ReservationController::class, 'saisirReservation'])
             ->name('r-saisirReservation');
     Route::post('ajouterReservation', [ReservationController::class, 'ajouterReservation'])
