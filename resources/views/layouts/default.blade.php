@@ -34,7 +34,7 @@
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="{{route('r-saisirReservation')}}">Effectuer une rÃ©servation</a></li>
                                 <li><a class="dropdown-item" href="{{route('r-consulterLesReservations')}}">Consulter vos rÃ©servations</a></li>
-                                <li><a class="dropdown-item" href="#">Rechercher une rÃ©servation</a></li>
+                                <li><a class="dropdown-item" href="{{route('r-rechercherUneReservation')}}">Rechercher une rÃ©servation</a></li>
                             </ul>
                         </li>
                         <li class="nav-item dropdown">

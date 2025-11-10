@@ -75,6 +75,20 @@
                                 @endforeach 
                             </select>  </div>  
                     </div>
+                    
+                    <div class="row">
+                        <div class="col mb-2">
+                            <label for="modeTransit">Mode de transit utilisé</label>  </div>
+                        <div class="col mb-2">
+                            <select class="custom-select" id="modeTransit" name="modeTransit"> 
+                                <option value="ferroviaire"> ferroviaire
+                                </option>
+                                <option value="routier"> routier
+                                </option>
+                                <option value="maritime"> maritime
+                                </option>
+                            </select>  </div>  
+                    </div>
 
 
 

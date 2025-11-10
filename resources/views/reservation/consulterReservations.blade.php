@@ -44,9 +44,11 @@
                      $reservationCourante
                                 ->getVilleRelatedByCodevillemisedispo()
                                 ->getNomville()
+                                
                         
                     }}
                     le {{ $reservationCourante->getDatefinreservation()->format('d/m/Y') }}
+                    avec le mode de transit {{ $reservationCourante->getmodeTransit() }}
                 </p>
                 <table class="table table-sm table-striped">  
                     <thead class="thead-dark ">

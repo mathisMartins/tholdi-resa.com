@@ -14,13 +14,13 @@
     <thead>
         <tr>
             <th scope="col">Code Type Container</th>
-            <th scope="col"><a href="{{route('TrierRecapitulatif',"libelleTypeContainer")}}">Libellé Type Container</a></th>  
+            <th scope="col"><a>Libellé Type Container</a></th>  
             <th scope="col">Longueur</th>
             <th scope="col">largueur</th>
             <th scope="col">poids</th>
             <th scope="col">tare</th>
             <th scope="col">capacité de charge</th>
-            <th scope="col"><a href="{{route('TrierRecapitulatif',"qteReserver")}}">quantité réservée</a></th>            
+            <th scope="col"><a>quantité réservée</a></th>            
         </tr>
     </thead>
     <tbody>

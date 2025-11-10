@@ -63,7 +63,7 @@ class ReservationTableMap extends TableMap
     /**
      * The total number of columns
      */
-    public const NUM_COLUMNS = 10;
+    public const NUM_COLUMNS = 11;
 
     /**
      * The number of lazy-loaded columns
@@ -73,7 +73,7 @@ class ReservationTableMap extends TableMap
     /**
      * The number of columns to hydrate (NUM_COLUMNS - NUM_LAZY_LOAD_COLUMNS)
      */
-    public const NUM_HYDRATE_COLUMNS = 10;
+    public const NUM_HYDRATE_COLUMNS = 11;
 
     /**
      * the column name for the codeReservation field
@@ -126,6 +126,11 @@ class ReservationTableMap extends TableMap
     public const COL_ETAT = 'reservation.etat';
 
     /**
+     * the column name for the modeTransit field
+     */
+    public const COL_MODETRANSIT = 'reservation.modeTransit';
+
+    /**
      * The default string format for model objects of the related table
      */
     public const DEFAULT_STRING_FORMAT = 'YAML';
@@ -139,11 +144,11 @@ class ReservationTableMap extends TableMap
      * @var array<string, mixed>
      */
     protected static $fieldNames = [
-        self::TYPE_PHPNAME       => ['Codereservation', 'Datedebutreservation', 'Datefinreservation', 'Datereservation', 'Volumeestime', 'Codedevis', 'Codevillemisedispo', 'Codevillerendre', 'Codeutilisateur', 'Etat', ],
-        self::TYPE_CAMELNAME     => ['codereservation', 'datedebutreservation', 'datefinreservation', 'datereservation', 'volumeestime', 'codedevis', 'codevillemisedispo', 'codevillerendre', 'codeutilisateur', 'etat', ],
-        self::TYPE_COLNAME       => [ReservationTableMap::COL_CODERESERVATION, ReservationTableMap::COL_DATEDEBUTRESERVATION, ReservationTableMap::COL_DATEFINRESERVATION, ReservationTableMap::COL_DATERESERVATION, ReservationTableMap::COL_VOLUMEESTIME, ReservationTableMap::COL_CODEDEVIS, ReservationTableMap::COL_CODEVILLEMISEDISPO, ReservationTableMap::COL_CODEVILLERENDRE, ReservationTableMap::COL_CODEUTILISATEUR, ReservationTableMap::COL_ETAT, ],
-        self::TYPE_FIELDNAME     => ['codeReservation', 'dateDebutReservation', 'dateFinReservation', 'dateReservation', 'volumeEstime', 'codeDevis', 'codeVilleMiseDispo', 'codeVilleRendre', 'codeUtilisateur', 'etat', ],
-        self::TYPE_NUM           => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ]
+        self::TYPE_PHPNAME       => ['Codereservation', 'Datedebutreservation', 'Datefinreservation', 'Datereservation', 'Volumeestime', 'Codedevis', 'Codevillemisedispo', 'Codevillerendre', 'Codeutilisateur', 'Etat', 'Modetransit', ],
+        self::TYPE_CAMELNAME     => ['codereservation', 'datedebutreservation', 'datefinreservation', 'datereservation', 'volumeestime', 'codedevis', 'codevillemisedispo', 'codevillerendre', 'codeutilisateur', 'etat', 'modetransit', ],
+        self::TYPE_COLNAME       => [ReservationTableMap::COL_CODERESERVATION, ReservationTableMap::COL_DATEDEBUTRESERVATION, ReservationTableMap::COL_DATEFINRESERVATION, ReservationTableMap::COL_DATERESERVATION, ReservationTableMap::COL_VOLUMEESTIME, ReservationTableMap::COL_CODEDEVIS, ReservationTableMap::COL_CODEVILLEMISEDISPO, ReservationTableMap::COL_CODEVILLERENDRE, ReservationTableMap::COL_CODEUTILISATEUR, ReservationTableMap::COL_ETAT, ReservationTableMap::COL_MODETRANSIT, ],
+        self::TYPE_FIELDNAME     => ['codeReservation', 'dateDebutReservation', 'dateFinReservation', 'dateReservation', 'volumeEstime', 'codeDevis', 'codeVilleMiseDispo', 'codeVilleRendre', 'codeUtilisateur', 'etat', 'modeTransit', ],
+        self::TYPE_NUM           => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, ]
     ];
 
     /**
@@ -155,11 +160,11 @@ class ReservationTableMap extends TableMap
      * @var array<string, mixed>
      */
     protected static $fieldKeys = [
-        self::TYPE_PHPNAME       => ['Codereservation' => 0, 'Datedebutreservation' => 1, 'Datefinreservation' => 2, 'Datereservation' => 3, 'Volumeestime' => 4, 'Codedevis' => 5, 'Codevillemisedispo' => 6, 'Codevillerendre' => 7, 'Codeutilisateur' => 8, 'Etat' => 9, ],
-        self::TYPE_CAMELNAME     => ['codereservation' => 0, 'datedebutreservation' => 1, 'datefinreservation' => 2, 'datereservation' => 3, 'volumeestime' => 4, 'codedevis' => 5, 'codevillemisedispo' => 6, 'codevillerendre' => 7, 'codeutilisateur' => 8, 'etat' => 9, ],
-        self::TYPE_COLNAME       => [ReservationTableMap::COL_CODERESERVATION => 0, ReservationTableMap::COL_DATEDEBUTRESERVATION => 1, ReservationTableMap::COL_DATEFINRESERVATION => 2, ReservationTableMap::COL_DATERESERVATION => 3, ReservationTableMap::COL_VOLUMEESTIME => 4, ReservationTableMap::COL_CODEDEVIS => 5, ReservationTableMap::COL_CODEVILLEMISEDISPO => 6, ReservationTableMap::COL_CODEVILLERENDRE => 7, ReservationTableMap::COL_CODEUTILISATEUR => 8, ReservationTableMap::COL_ETAT => 9, ],
-        self::TYPE_FIELDNAME     => ['codeReservation' => 0, 'dateDebutReservation' => 1, 'dateFinReservation' => 2, 'dateReservation' => 3, 'volumeEstime' => 4, 'codeDevis' => 5, 'codeVilleMiseDispo' => 6, 'codeVilleRendre' => 7, 'codeUtilisateur' => 8, 'etat' => 9, ],
-        self::TYPE_NUM           => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, ]
+        self::TYPE_PHPNAME       => ['Codereservation' => 0, 'Datedebutreservation' => 1, 'Datefinreservation' => 2, 'Datereservation' => 3, 'Volumeestime' => 4, 'Codedevis' => 5, 'Codevillemisedispo' => 6, 'Codevillerendre' => 7, 'Codeutilisateur' => 8, 'Etat' => 9, 'Modetransit' => 10, ],
+        self::TYPE_CAMELNAME     => ['codereservation' => 0, 'datedebutreservation' => 1, 'datefinreservation' => 2, 'datereservation' => 3, 'volumeestime' => 4, 'codedevis' => 5, 'codevillemisedispo' => 6, 'codevillerendre' => 7, 'codeutilisateur' => 8, 'etat' => 9, 'modetransit' => 10, ],
+        self::TYPE_COLNAME       => [ReservationTableMap::COL_CODERESERVATION => 0, ReservationTableMap::COL_DATEDEBUTRESERVATION => 1, ReservationTableMap::COL_DATEFINRESERVATION => 2, ReservationTableMap::COL_DATERESERVATION => 3, ReservationTableMap::COL_VOLUMEESTIME => 4, ReservationTableMap::COL_CODEDEVIS => 5, ReservationTableMap::COL_CODEVILLEMISEDISPO => 6, ReservationTableMap::COL_CODEVILLERENDRE => 7, ReservationTableMap::COL_CODEUTILISATEUR => 8, ReservationTableMap::COL_ETAT => 9, ReservationTableMap::COL_MODETRANSIT => 10, ],
+        self::TYPE_FIELDNAME     => ['codeReservation' => 0, 'dateDebutReservation' => 1, 'dateFinReservation' => 2, 'dateReservation' => 3, 'volumeEstime' => 4, 'codeDevis' => 5, 'codeVilleMiseDispo' => 6, 'codeVilleRendre' => 7, 'codeUtilisateur' => 8, 'etat' => 9, 'modeTransit' => 10, ],
+        self::TYPE_NUM           => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, ]
     ];
 
     /**
@@ -246,6 +251,14 @@ class ReservationTableMap extends TableMap
         'reservation.etat' => 'ETAT',
         'ReservationTableMap::COL_ETAT' => 'ETAT',
         'COL_ETAT' => 'ETAT',
+        'Modetransit' => 'MODETRANSIT',
+        'Reservation.Modetransit' => 'MODETRANSIT',
+        'modetransit' => 'MODETRANSIT',
+        'reservation.modetransit' => 'MODETRANSIT',
+        'ReservationTableMap::COL_MODETRANSIT' => 'MODETRANSIT',
+        'COL_MODETRANSIT' => 'MODETRANSIT',
+        'modeTransit' => 'MODETRANSIT',
+        'reservation.modeTransit' => 'MODETRANSIT',
     ];
 
     /**
@@ -275,6 +288,7 @@ class ReservationTableMap extends TableMap
         $this->addForeignKey('codeVilleRendre', 'Codevillerendre', 'CHAR', 'ville', 'codeVille', true, 3, null);
         $this->addForeignKey('codeUtilisateur', 'Codeutilisateur', 'INTEGER', 'utilisateur', 'codeUtilisateur', true, null, null);
         $this->addColumn('etat', 'Etat', 'CHAR', true, null, 'Demande de réservation');
+        $this->addColumn('modeTransit', 'Modetransit', 'CHAR', false, null, null);
     }
 
     /**
@@ -473,6 +487,7 @@ class ReservationTableMap extends TableMap
             $criteria->addSelectColumn(ReservationTableMap::COL_CODEVILLERENDRE);
             $criteria->addSelectColumn(ReservationTableMap::COL_CODEUTILISATEUR);
             $criteria->addSelectColumn(ReservationTableMap::COL_ETAT);
+            $criteria->addSelectColumn(ReservationTableMap::COL_MODETRANSIT);
         } else {
             $criteria->addSelectColumn($alias . '.codeReservation');
             $criteria->addSelectColumn($alias . '.dateDebutReservation');
@@ -484,6 +499,7 @@ class ReservationTableMap extends TableMap
             $criteria->addSelectColumn($alias . '.codeVilleRendre');
             $criteria->addSelectColumn($alias . '.codeUtilisateur');
             $criteria->addSelectColumn($alias . '.etat');
+            $criteria->addSelectColumn($alias . '.modeTransit');
         }
     }
 
@@ -512,6 +528,7 @@ class ReservationTableMap extends TableMap
             $criteria->removeSelectColumn(ReservationTableMap::COL_CODEVILLERENDRE);
             $criteria->removeSelectColumn(ReservationTableMap::COL_CODEUTILISATEUR);
             $criteria->removeSelectColumn(ReservationTableMap::COL_ETAT);
+            $criteria->removeSelectColumn(ReservationTableMap::COL_MODETRANSIT);
         } else {
             $criteria->removeSelectColumn($alias . '.codeReservation');
             $criteria->removeSelectColumn($alias . '.dateDebutReservation');
@@ -523,6 +540,7 @@ class ReservationTableMap extends TableMap
             $criteria->removeSelectColumn($alias . '.codeVilleRendre');
             $criteria->removeSelectColumn($alias . '.codeUtilisateur');
             $criteria->removeSelectColumn($alias . '.etat');
+            $criteria->removeSelectColumn($alias . '.modeTransit');
         }
     }
 

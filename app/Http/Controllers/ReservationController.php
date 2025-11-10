@@ -8,9 +8,38 @@ use App\Http\Model\ReservationQuery;
 use App\Http\Model\Reservation;
 use App\Http\Model\Reserver;
 use App\Http\Model\TypecontainerQuery;
+use Propel\Runtime\Collection\ObjectCollection;
 
 class ReservationController extends Controller
 {
+    
+    public function rechercherUneReservation(){
+        return view('reservation.rechercherUneReservation');
+    }
+    
+    public function resultatRechercheReservation(Request $request){
+        
+        $collectionReservation = ReservationQuery::create()
+                ->leftJoinWithVilleRelatedByCodevillemisedispo()
+                ->leftJoinWithReserver()
+                ->useReserverQuery()
+                ->leftJoinWithTypecontainer()
+                ->endUse()
+                ->filterByUtilisateur($request->session()->get('utilisateur'))
+                -> filterByDateReservation($request->input('dateDebutReservation'))
+                ->find();
+
+        foreach ($collectionReservation as $reservation) {
+            $reservation->setVilleRelatedByCodevillerendre($reservation->getVilleRelatedByCodevillerendre());
+        }
+
+        return view('reservation.resultatRechercheReservation',
+                ['collectionReservation' => $collectionReservation]);
+    }
+    
+    
+    
+    
     public function saisirReservation() {        
         $collectionVilles = VilleQuery::create()->find();
         return view('reservation.saisirReservation',    ['collectionVilles' => $collectionVilles]);
@@ -22,6 +51,7 @@ class ReservationController extends Controller
         $codeVilleMiseDisposition = $request->input('codeVilleMiseDisposition');
         $codeVilleRendre = $request->input('codeVilleRendre');
         $volumeEstime = $request->input('volumeEstime');
+        $modeTransit = $request -> input('modeTransit');
         $compteUtilisateur = $request->session()->get('utilisateur');
         $code = $compteUtilisateur->getCodeutilisateur();
         $uneReservation = new Reservation();
@@ -32,6 +62,7 @@ class ReservationController extends Controller
         $uneReservation->setCodevillerendre($codeVilleRendre);
         $uneReservation->setVolumeestime($volumeEstime);
         $uneReservation->setDatereservation(date("Y-m-d H:i:s"));
+        $uneReservation->setmodeTransit($modeTransit);
         
         $request->session()->put("reservation", $uneReservation);
 

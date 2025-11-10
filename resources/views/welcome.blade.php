@@ -30,9 +30,9 @@
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Réservation</a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="#">Effectuer une réservation</a></li>
-                                <li><a class="dropdown-item" href="#">Consulter vos réservations</a></li>
-                                <li><a class="dropdown-item" href="#">Rechercher une réservation</a></li>
+                                <li><a class="dropdown-item" href="{{route('r-saisirReservation')}}">Effectuer une réservation</a></li>
+                                <li><a class="dropdown-item" href="{{route('r-consulterLesReservations')}}">Consulter vos réservations</a></li>
+                                <li><a class="dropdown-item" href="{{route('r-rechercherUneReservation')}}">Rechercher une rÃ©servation</a></li>
                             </ul>
                         </li>
                         <li class="nav-item dropdown">

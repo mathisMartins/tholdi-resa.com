@@ -27,6 +27,8 @@ Route::post('/authentification', [AuthentificationController::class, 'authentifi
 Route::get('/deconnexion', [AuthentificationController::class, 'deconnexion'])
         ->name('r-deconnexion');
 
+
+
 Route::group(['prefix' => 'reservation','middleware'=>['verify.propel.authentification']], function () {
     Route::get('saisirReservation', [ReservationController::class, 'saisirReservation'])
             ->name('r-saisirReservation');
@@ -37,4 +39,9 @@ Route::group(['prefix' => 'reservation','middleware'=>['verify.propel.authentifi
     Route::post('finaliserLaReservation', [ReservationController::class, 'finaliserLaReservation'])
             ->name('r-finaliserLaReservation');   
     Route::get('consulterLesReservations', [ReservationController::class, 'consulterLesReservations'])
-            ->name('r-consulterLesReservations'); });
+            ->name('r-consulterLesReservations');
+    Route::get('rechercherUneReservation', [ReservationController::class, 'rechercherUneReservation'])
+            ->name('r-rechercherUneReservation');
+    Route::post('resultatRechercheReservation', [ReservationController::class, 'resultatRechercheReservation'])
+            ->name('r-resultatRechercheReservation');
+});
