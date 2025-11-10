@@ -52,6 +52,7 @@ class ReservationController extends Controller
         $codeVilleRendre = $request->input('codeVilleRendre');
         $volumeEstime = $request->input('volumeEstime');
         $modeTransit = $request -> input('modeTransit');
+        $commentaire = $request -> input('commentaire');
         $compteUtilisateur = $request->session()->get('utilisateur');
         $code = $compteUtilisateur->getCodeutilisateur();
         $uneReservation = new Reservation();
@@ -63,6 +64,7 @@ class ReservationController extends Controller
         $uneReservation->setVolumeestime($volumeEstime);
         $uneReservation->setDatereservation(date("Y-m-d H:i:s"));
         $uneReservation->setmodeTransit($modeTransit);
+        $uneReservation->setcommentaire($commentaire);
         
         $request->session()->put("reservation", $uneReservation);
 

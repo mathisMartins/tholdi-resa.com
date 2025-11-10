@@ -116,6 +116,16 @@
                         </div>
 
                     </div>
+                    
+                    <div class="row">
+                        <div class="col-4 mb-2">
+                            <label class="control-label" for="commentaire">Commentaire</label>
+                        </div>
+                        <div class="col-8 mb-2">
+                            <input type="text"  id="commentaire" name="commentaire" class="form-control" placeholder="Saisir un commentaire">
+                        </div>
+
+                    </div>
                 </div>
 
             </div>

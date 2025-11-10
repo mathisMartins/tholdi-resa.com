@@ -30,6 +30,7 @@ use Propel\Runtime\Exception\PropelException;
  * @method     ChildReservationQuery orderByCodeutilisateur($order = Criteria::ASC) Order by the codeUtilisateur column
  * @method     ChildReservationQuery orderByEtat($order = Criteria::ASC) Order by the etat column
  * @method     ChildReservationQuery orderByModetransit($order = Criteria::ASC) Order by the modeTransit column
+ * @method     ChildReservationQuery orderByCommentaire($order = Criteria::ASC) Order by the commentaire column
  *
  * @method     ChildReservationQuery groupByCodereservation() Group by the codeReservation column
  * @method     ChildReservationQuery groupByDatedebutreservation() Group by the dateDebutReservation column
@@ -42,6 +43,7 @@ use Propel\Runtime\Exception\PropelException;
  * @method     ChildReservationQuery groupByCodeutilisateur() Group by the codeUtilisateur column
  * @method     ChildReservationQuery groupByEtat() Group by the etat column
  * @method     ChildReservationQuery groupByModetransit() Group by the modeTransit column
+ * @method     ChildReservationQuery groupByCommentaire() Group by the commentaire column
  *
  * @method     ChildReservationQuery leftJoin($relation) Adds a LEFT JOIN clause to the query
  * @method     ChildReservationQuery rightJoin($relation) Adds a RIGHT JOIN clause to the query
@@ -117,6 +119,7 @@ use Propel\Runtime\Exception\PropelException;
  * @method     ChildReservation|null findOneByCodeutilisateur(int $codeUtilisateur) Return the first ChildReservation filtered by the codeUtilisateur column
  * @method     ChildReservation|null findOneByEtat(string $etat) Return the first ChildReservation filtered by the etat column
  * @method     ChildReservation|null findOneByModetransit(string $modeTransit) Return the first ChildReservation filtered by the modeTransit column
+ * @method     ChildReservation|null findOneByCommentaire(string $commentaire) Return the first ChildReservation filtered by the commentaire column
  *
  * @method     ChildReservation requirePk($key, ?ConnectionInterface $con = null) Return the ChildReservation by primary key and throws \Propel\Runtime\Exception\EntityNotFoundException when not found
  * @method     ChildReservation requireOne(?ConnectionInterface $con = null) Return the first ChildReservation matching the query and throws \Propel\Runtime\Exception\EntityNotFoundException when not found
@@ -132,6 +135,7 @@ use Propel\Runtime\Exception\PropelException;
  * @method     ChildReservation requireOneByCodeutilisateur(int $codeUtilisateur) Return the first ChildReservation filtered by the codeUtilisateur column and throws \Propel\Runtime\Exception\EntityNotFoundException when not found
  * @method     ChildReservation requireOneByEtat(string $etat) Return the first ChildReservation filtered by the etat column and throws \Propel\Runtime\Exception\EntityNotFoundException when not found
  * @method     ChildReservation requireOneByModetransit(string $modeTransit) Return the first ChildReservation filtered by the modeTransit column and throws \Propel\Runtime\Exception\EntityNotFoundException when not found
+ * @method     ChildReservation requireOneByCommentaire(string $commentaire) Return the first ChildReservation filtered by the commentaire column and throws \Propel\Runtime\Exception\EntityNotFoundException when not found
  *
  * @method     ChildReservation[]|Collection find(?ConnectionInterface $con = null) Return ChildReservation objects based on current ModelCriteria
  * @psalm-method Collection&\Traversable<ChildReservation> find(?ConnectionInterface $con = null) Return ChildReservation objects based on current ModelCriteria
@@ -158,6 +162,8 @@ use Propel\Runtime\Exception\PropelException;
  * @psalm-method Collection&\Traversable<ChildReservation> findByEtat(string|array<string> $etat) Return ChildReservation objects filtered by the etat column
  * @method     ChildReservation[]|Collection findByModetransit(string|array<string> $modeTransit) Return ChildReservation objects filtered by the modeTransit column
  * @psalm-method Collection&\Traversable<ChildReservation> findByModetransit(string|array<string> $modeTransit) Return ChildReservation objects filtered by the modeTransit column
+ * @method     ChildReservation[]|Collection findByCommentaire(string|array<string> $commentaire) Return ChildReservation objects filtered by the commentaire column
+ * @psalm-method Collection&\Traversable<ChildReservation> findByCommentaire(string|array<string> $commentaire) Return ChildReservation objects filtered by the commentaire column
  *
  * @method     ChildReservation[]|\Propel\Runtime\Util\PropelModelPager paginate($page = 1, $maxPerPage = 10, ?ConnectionInterface $con = null) Issue a SELECT query based on the current ModelCriteria and uses a page and a maximum number of results per page to compute an offset and a limit
  * @psalm-method \Propel\Runtime\Util\PropelModelPager&\Traversable<ChildReservation> paginate($page = 1, $maxPerPage = 10, ?ConnectionInterface $con = null) Issue a SELECT query based on the current ModelCriteria and uses a page and a maximum number of results per page to compute an offset and a limit
@@ -257,7 +263,7 @@ abstract class ReservationQuery extends ModelCriteria
      */
     protected function findPkSimple($key, ConnectionInterface $con)
     {
-        $sql = 'SELECT codeReservation, dateDebutReservation, dateFinReservation, dateReservation, volumeEstime, codeDevis, codeVilleMiseDispo, codeVilleRendre, codeUtilisateur, etat, modeTransit FROM reservation WHERE codeReservation = :p0';
+        $sql = 'SELECT codeReservation, dateDebutReservation, dateFinReservation, dateReservation, volumeEstime, codeDevis, codeVilleMiseDispo, codeVilleRendre, codeUtilisateur, etat, modeTransit, commentaire FROM reservation WHERE codeReservation = :p0';
         try {
             $stmt = $con->prepare($sql);
             $stmt->bindValue(':p0', $key, PDO::PARAM_INT);
@@ -770,6 +776,34 @@ abstract class ReservationQuery extends ModelCriteria
         }
 
         $this->addUsingAlias(ReservationTableMap::COL_MODETRANSIT, $modetransit, $comparison);
+
+        return $this;
+    }
+
+    /**
+     * Filter the query on the commentaire column
+     *
+     * Example usage:
+     * <code>
+     * $query->filterByCommentaire('fooValue');   // WHERE commentaire = 'fooValue'
+     * $query->filterByCommentaire('%fooValue%', Criteria::LIKE); // WHERE commentaire LIKE '%fooValue%'
+     * $query->filterByCommentaire(['foo', 'bar']); // WHERE commentaire IN ('foo', 'bar')
+     * </code>
+     *
+     * @param string|string[] $commentaire The value to use as filter.
+     * @param string|null $comparison Operator to use for the column comparison, defaults to Criteria::EQUAL
+     *
+     * @return $this The current query, for fluid interface
+     */
+    public function filterByCommentaire($commentaire = null, ?string $comparison = null)
+    {
+        if (null === $comparison) {
+            if (is_array($commentaire)) {
+                $comparison = Criteria::IN;
+            }
+        }
+
+        $this->addUsingAlias(ReservationTableMap::COL_COMMENTAIRE, $commentaire, $comparison);
 
         return $this;
     }

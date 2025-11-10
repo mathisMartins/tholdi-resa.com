@@ -37,6 +37,7 @@
     <column name="codeUtilisateur" phpName="Codeutilisateur" type="INTEGER" required="true"/>
     <column name="etat" phpName="Etat" type="CHAR" sqlType="enum('Demande de réservation','Demande de réservation validée','Réservation en cours','Réservation terminée','Archivé','Annulé')" required="true" defaultValue="Demande de réservation"/>
     <column name="modeTransit" phpName="Modetransit" type="CHAR" sqlType="enum('ferroviaire','routier','maritime')"/>
+    <column name="commentaire" phpName="Commentaire" type="VARCHAR" size="200"/>
     <foreign-key foreignTable="utilisateur" name="fk_pers">
       <reference local="codeUtilisateur" foreign="codeUtilisateur"/>
     </foreign-key>

@@ -153,6 +153,13 @@ abstract class Reservation implements ActiveRecordInterface
     protected $modetransit;
 
     /**
+     * The value for the commentaire field.
+     *
+     * @var        string|null
+     */
+    protected $commentaire;
+
+    /**
      * @var        ChildUtilisateur
      */
     protected $aUtilisateur;
@@ -580,6 +587,16 @@ abstract class Reservation implements ActiveRecordInterface
     }
 
     /**
+     * Get the [commentaire] column value.
+     *
+     * @return string|null
+     */
+    public function getCommentaire()
+    {
+        return $this->commentaire;
+    }
+
+    /**
      * Set the value of [codereservation] column.
      *
      * @param int $v New value
@@ -816,6 +833,26 @@ abstract class Reservation implements ActiveRecordInterface
     }
 
     /**
+     * Set the value of [commentaire] column.
+     *
+     * @param string|null $v New value
+     * @return $this The current object (for fluent API support)
+     */
+    public function setCommentaire($v)
+    {
+        if ($v !== null) {
+            $v = (string) $v;
+        }
+
+        if ($this->commentaire !== $v) {
+            $this->commentaire = $v;
+            $this->modifiedColumns[ReservationTableMap::COL_COMMENTAIRE] = true;
+        }
+
+        return $this;
+    }
+
+    /**
      * Indicates whether the columns in this object are only set to default values.
      *
      * This method can be used in conjunction with isModified() to indicate whether an object is both
@@ -897,6 +934,9 @@ abstract class Reservation implements ActiveRecordInterface
             $col = $row[TableMap::TYPE_NUM == $indexType ? 10 + $startcol : ReservationTableMap::translateFieldName('Modetransit', TableMap::TYPE_PHPNAME, $indexType)];
             $this->modetransit = (null !== $col) ? (string) $col : null;
 
+            $col = $row[TableMap::TYPE_NUM == $indexType ? 11 + $startcol : ReservationTableMap::translateFieldName('Commentaire', TableMap::TYPE_PHPNAME, $indexType)];
+            $this->commentaire = (null !== $col) ? (string) $col : null;
+
             $this->resetModified();
             $this->setNew(false);
 
@@ -904,7 +944,7 @@ abstract class Reservation implements ActiveRecordInterface
                 $this->ensureConsistency();
             }
 
-            return $startcol + 11; // 11 = ReservationTableMap::NUM_HYDRATE_COLUMNS.
+            return $startcol + 12; // 12 = ReservationTableMap::NUM_HYDRATE_COLUMNS.
 
         } catch (Exception $e) {
             throw new PropelException(sprintf('Error populating %s object', '\\App\\Http\\Model\\Reservation'), 0, $e);
@@ -1207,6 +1247,9 @@ abstract class Reservation implements ActiveRecordInterface
         if ($this->isColumnModified(ReservationTableMap::COL_MODETRANSIT)) {
             $modifiedColumns[':p' . $index++]  = 'modeTransit';
         }
+        if ($this->isColumnModified(ReservationTableMap::COL_COMMENTAIRE)) {
+            $modifiedColumns[':p' . $index++]  = 'commentaire';
+        }
 
         $sql = sprintf(
             'INSERT INTO reservation (%s) VALUES (%s)',
@@ -1260,6 +1303,10 @@ abstract class Reservation implements ActiveRecordInterface
                         break;
                     case 'modeTransit':
                         $stmt->bindValue($identifier, $this->modetransit, PDO::PARAM_STR);
+
+                        break;
+                    case 'commentaire':
+                        $stmt->bindValue($identifier, $this->commentaire, PDO::PARAM_STR);
 
                         break;
                 }
@@ -1357,6 +1404,9 @@ abstract class Reservation implements ActiveRecordInterface
             case 10:
                 return $this->getModetransit();
 
+            case 11:
+                return $this->getCommentaire();
+
             default:
                 return null;
         } // switch()
@@ -1396,6 +1446,7 @@ abstract class Reservation implements ActiveRecordInterface
             $keys[8] => $this->getCodeutilisateur(),
             $keys[9] => $this->getEtat(),
             $keys[10] => $this->getModetransit(),
+            $keys[11] => $this->getCommentaire(),
         ];
         if ($result[$keys[1]] instanceof \DateTimeInterface) {
             $result[$keys[1]] = $result[$keys[1]]->format('Y-m-d');
@@ -1559,6 +1610,9 @@ abstract class Reservation implements ActiveRecordInterface
             case 10:
                 $this->setModetransit($value);
                 break;
+            case 11:
+                $this->setCommentaire($value);
+                break;
         } // switch()
 
         return $this;
@@ -1617,6 +1671,9 @@ abstract class Reservation implements ActiveRecordInterface
         }
         if (array_key_exists($keys[10], $arr)) {
             $this->setModetransit($arr[$keys[10]]);
+        }
+        if (array_key_exists($keys[11], $arr)) {
+            $this->setCommentaire($arr[$keys[11]]);
         }
 
         return $this;
@@ -1693,6 +1750,9 @@ abstract class Reservation implements ActiveRecordInterface
         }
         if ($this->isColumnModified(ReservationTableMap::COL_MODETRANSIT)) {
             $criteria->add(ReservationTableMap::COL_MODETRANSIT, $this->modetransit);
+        }
+        if ($this->isColumnModified(ReservationTableMap::COL_COMMENTAIRE)) {
+            $criteria->add(ReservationTableMap::COL_COMMENTAIRE, $this->commentaire);
         }
 
         return $criteria;
@@ -1792,6 +1852,7 @@ abstract class Reservation implements ActiveRecordInterface
         $copyObj->setCodeutilisateur($this->getCodeutilisateur());
         $copyObj->setEtat($this->getEtat());
         $copyObj->setModetransit($this->getModetransit());
+        $copyObj->setCommentaire($this->getCommentaire());
 
         if ($deepCopy) {
             // important: temporarily setNew(false) because this affects the behavior of
@@ -2355,6 +2416,7 @@ abstract class Reservation implements ActiveRecordInterface
         $this->codeutilisateur = null;
         $this->etat = null;
         $this->modetransit = null;
+        $this->commentaire = null;
         $this->alreadyInSave = false;
         $this->clearAllReferences();
         $this->applyDefaultValues();

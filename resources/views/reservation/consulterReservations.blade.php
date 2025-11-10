@@ -49,6 +49,8 @@
                     }}
                     le {{ $reservationCourante->getDatefinreservation()->format('d/m/Y') }}
                     avec le mode de transit {{ $reservationCourante->getmodeTransit() }}
+                    <br>
+                    Commentaire : {{ $reservationCourante->getcommentaire() }}
                 </p>
                 <table class="table table-sm table-striped">  
                     <thead class="thead-dark ">
@@ -67,6 +69,7 @@
 
                         </tr>  
                         @endforeach
+                        
                 </table>
             </div>
         </div>
