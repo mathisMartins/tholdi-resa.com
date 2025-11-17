@@ -11,12 +11,15 @@ use App\Http\Model\Reservation as ChildReservation;
 use App\Http\Model\ReservationQuery as ChildReservationQuery;
 use App\Http\Model\Reserver as ChildReserver;
 use App\Http\Model\ReserverQuery as ChildReserverQuery;
+use App\Http\Model\Souscriptionassurance as ChildSouscriptionassurance;
+use App\Http\Model\SouscriptionassuranceQuery as ChildSouscriptionassuranceQuery;
 use App\Http\Model\Utilisateur as ChildUtilisateur;
 use App\Http\Model\UtilisateurQuery as ChildUtilisateurQuery;
 use App\Http\Model\Ville as ChildVille;
 use App\Http\Model\VilleQuery as ChildVilleQuery;
 use App\Http\Model\Map\ReservationTableMap;
 use App\Http\Model\Map\ReserverTableMap;
+use App\Http\Model\Map\SouscriptionassuranceTableMap;
 use Propel\Runtime\Propel;
 use Propel\Runtime\ActiveQuery\Criteria;
 use Propel\Runtime\ActiveQuery\ModelCriteria;
@@ -187,6 +190,13 @@ abstract class Reservation implements ActiveRecordInterface
     protected $collReserversPartial;
 
     /**
+     * @var        ObjectCollection|ChildSouscriptionassurance[] Collection to store aggregation of ChildSouscriptionassurance objects.
+     * @phpstan-var ObjectCollection&\Traversable<ChildSouscriptionassurance> Collection to store aggregation of ChildSouscriptionassurance objects.
+     */
+    protected $collSouscriptionassurances;
+    protected $collSouscriptionassurancesPartial;
+
+    /**
      * Flag to prevent endless save loop, if this object is referenced
      * by another object which falls in this transaction.
      *
@@ -200,6 +210,13 @@ abstract class Reservation implements ActiveRecordInterface
      * @phpstan-var ObjectCollection&\Traversable<ChildReserver>
      */
     protected $reserversScheduledForDeletion = null;
+
+    /**
+     * An array of objects scheduled for deletion.
+     * @var ObjectCollection|ChildSouscriptionassurance[]
+     * @phpstan-var ObjectCollection&\Traversable<ChildSouscriptionassurance>
+     */
+    protected $souscriptionassurancesScheduledForDeletion = null;
 
     /**
      * Applies default values to this object.
@@ -1024,6 +1041,8 @@ abstract class Reservation implements ActiveRecordInterface
             $this->aDevis = null;
             $this->collReservers = null;
 
+            $this->collSouscriptionassurances = null;
+
         } // if (deep)
     }
 
@@ -1182,6 +1201,23 @@ abstract class Reservation implements ActiveRecordInterface
 
             if ($this->collReservers !== null) {
                 foreach ($this->collReservers as $referrerFK) {
+                    if (!$referrerFK->isDeleted() && ($referrerFK->isNew() || $referrerFK->isModified())) {
+                        $affectedRows += $referrerFK->save($con);
+                    }
+                }
+            }
+
+            if ($this->souscriptionassurancesScheduledForDeletion !== null) {
+                if (!$this->souscriptionassurancesScheduledForDeletion->isEmpty()) {
+                    \App\Http\Model\SouscriptionassuranceQuery::create()
+                        ->filterByPrimaryKeys($this->souscriptionassurancesScheduledForDeletion->getPrimaryKeys(false))
+                        ->delete($con);
+                    $this->souscriptionassurancesScheduledForDeletion = null;
+                }
+            }
+
+            if ($this->collSouscriptionassurances !== null) {
+                foreach ($this->collSouscriptionassurances as $referrerFK) {
                     if (!$referrerFK->isDeleted() && ($referrerFK->isNew() || $referrerFK->isModified())) {
                         $affectedRows += $referrerFK->save($con);
                     }
@@ -1541,6 +1577,21 @@ abstract class Reservation implements ActiveRecordInterface
 
                 $result[$key] = $this->collReservers->toArray(null, false, $keyType, $includeLazyLoadColumns, $alreadyDumpedObjects);
             }
+            if (null !== $this->collSouscriptionassurances) {
+
+                switch ($keyType) {
+                    case TableMap::TYPE_CAMELNAME:
+                        $key = 'souscriptionassurances';
+                        break;
+                    case TableMap::TYPE_FIELDNAME:
+                        $key = 'souscriptionAssurances';
+                        break;
+                    default:
+                        $key = 'Souscriptionassurances';
+                }
+
+                $result[$key] = $this->collSouscriptionassurances->toArray(null, false, $keyType, $includeLazyLoadColumns, $alreadyDumpedObjects);
+            }
         }
 
         return $result;
@@ -1865,6 +1916,12 @@ abstract class Reservation implements ActiveRecordInterface
                 }
             }
 
+            foreach ($this->getSouscriptionassurances() as $relObj) {
+                if ($relObj !== $this) {  // ensure that we don't try to copy a reference to ourselves
+                    $copyObj->addSouscriptionassurance($relObj->copy($deepCopy));
+                }
+            }
+
         } // if ($deepCopy)
 
         if ($makeNew) {
@@ -2112,6 +2169,10 @@ abstract class Reservation implements ActiveRecordInterface
     {
         if ('Reserver' === $relationName) {
             $this->initReservers();
+            return;
+        }
+        if ('Souscriptionassurance' === $relationName) {
+            $this->initSouscriptionassurances();
             return;
         }
     }
@@ -2385,6 +2446,271 @@ abstract class Reservation implements ActiveRecordInterface
     }
 
     /**
+     * Clears out the collSouscriptionassurances collection
+     *
+     * This does not modify the database; however, it will remove any associated objects, causing
+     * them to be refetched by subsequent calls to accessor method.
+     *
+     * @return $this
+     * @see addSouscriptionassurances()
+     */
+    public function clearSouscriptionassurances()
+    {
+        $this->collSouscriptionassurances = null; // important to set this to NULL since that means it is uninitialized
+
+        return $this;
+    }
+
+    /**
+     * Reset is the collSouscriptionassurances collection loaded partially.
+     *
+     * @return void
+     */
+    public function resetPartialSouscriptionassurances($v = true): void
+    {
+        $this->collSouscriptionassurancesPartial = $v;
+    }
+
+    /**
+     * Initializes the collSouscriptionassurances collection.
+     *
+     * By default this just sets the collSouscriptionassurances collection to an empty array (like clearcollSouscriptionassurances());
+     * however, you may wish to override this method in your stub class to provide setting appropriate
+     * to your application -- for example, setting the initial array to the values stored in database.
+     *
+     * @param bool $overrideExisting If set to true, the method call initializes
+     *                                        the collection even if it is not empty
+     *
+     * @return void
+     */
+    public function initSouscriptionassurances(bool $overrideExisting = true): void
+    {
+        if (null !== $this->collSouscriptionassurances && !$overrideExisting) {
+            return;
+        }
+
+        $collectionClassName = SouscriptionassuranceTableMap::getTableMap()->getCollectionClassName();
+
+        $this->collSouscriptionassurances = new $collectionClassName;
+        $this->collSouscriptionassurances->setModel('\App\Http\Model\Souscriptionassurance');
+    }
+
+    /**
+     * Gets an array of ChildSouscriptionassurance objects which contain a foreign key that references this object.
+     *
+     * If the $criteria is not null, it is used to always fetch the results from the database.
+     * Otherwise the results are fetched from the database the first time, then cached.
+     * Next time the same method is called without $criteria, the cached collection is returned.
+     * If this ChildReservation is new, it will return
+     * an empty collection or the current collection; the criteria is ignored on a new object.
+     *
+     * @param Criteria $criteria optional Criteria object to narrow the query
+     * @param ConnectionInterface $con optional connection object
+     * @return ObjectCollection|ChildSouscriptionassurance[] List of ChildSouscriptionassurance objects
+     * @phpstan-return ObjectCollection&\Traversable<ChildSouscriptionassurance> List of ChildSouscriptionassurance objects
+     * @throws \Propel\Runtime\Exception\PropelException
+     */
+    public function getSouscriptionassurances(?Criteria $criteria = null, ?ConnectionInterface $con = null)
+    {
+        $partial = $this->collSouscriptionassurancesPartial && !$this->isNew();
+        if (null === $this->collSouscriptionassurances || null !== $criteria || $partial) {
+            if ($this->isNew()) {
+                // return empty collection
+                if (null === $this->collSouscriptionassurances) {
+                    $this->initSouscriptionassurances();
+                } else {
+                    $collectionClassName = SouscriptionassuranceTableMap::getTableMap()->getCollectionClassName();
+
+                    $collSouscriptionassurances = new $collectionClassName;
+                    $collSouscriptionassurances->setModel('\App\Http\Model\Souscriptionassurance');
+
+                    return $collSouscriptionassurances;
+                }
+            } else {
+                $collSouscriptionassurances = ChildSouscriptionassuranceQuery::create(null, $criteria)
+                    ->filterByReservation($this)
+                    ->find($con);
+
+                if (null !== $criteria) {
+                    if (false !== $this->collSouscriptionassurancesPartial && count($collSouscriptionassurances)) {
+                        $this->initSouscriptionassurances(false);
+
+                        foreach ($collSouscriptionassurances as $obj) {
+                            if (false == $this->collSouscriptionassurances->contains($obj)) {
+                                $this->collSouscriptionassurances->append($obj);
+                            }
+                        }
+
+                        $this->collSouscriptionassurancesPartial = true;
+                    }
+
+                    return $collSouscriptionassurances;
+                }
+
+                if ($partial && $this->collSouscriptionassurances) {
+                    foreach ($this->collSouscriptionassurances as $obj) {
+                        if ($obj->isNew()) {
+                            $collSouscriptionassurances[] = $obj;
+                        }
+                    }
+                }
+
+                $this->collSouscriptionassurances = $collSouscriptionassurances;
+                $this->collSouscriptionassurancesPartial = false;
+            }
+        }
+
+        return $this->collSouscriptionassurances;
+    }
+
+    /**
+     * Sets a collection of ChildSouscriptionassurance objects related by a one-to-many relationship
+     * to the current object.
+     * It will also schedule objects for deletion based on a diff between old objects (aka persisted)
+     * and new objects from the given Propel collection.
+     *
+     * @param Collection $souscriptionassurances A Propel collection.
+     * @param ConnectionInterface $con Optional connection object
+     * @return $this The current object (for fluent API support)
+     */
+    public function setSouscriptionassurances(Collection $souscriptionassurances, ?ConnectionInterface $con = null)
+    {
+        /** @var ChildSouscriptionassurance[] $souscriptionassurancesToDelete */
+        $souscriptionassurancesToDelete = $this->getSouscriptionassurances(new Criteria(), $con)->diff($souscriptionassurances);
+
+
+        $this->souscriptionassurancesScheduledForDeletion = $souscriptionassurancesToDelete;
+
+        foreach ($souscriptionassurancesToDelete as $souscriptionassuranceRemoved) {
+            $souscriptionassuranceRemoved->setReservation(null);
+        }
+
+        $this->collSouscriptionassurances = null;
+        foreach ($souscriptionassurances as $souscriptionassurance) {
+            $this->addSouscriptionassurance($souscriptionassurance);
+        }
+
+        $this->collSouscriptionassurances = $souscriptionassurances;
+        $this->collSouscriptionassurancesPartial = false;
+
+        return $this;
+    }
+
+    /**
+     * Returns the number of related Souscriptionassurance objects.
+     *
+     * @param Criteria $criteria
+     * @param bool $distinct
+     * @param ConnectionInterface $con
+     * @return int Count of related Souscriptionassurance objects.
+     * @throws \Propel\Runtime\Exception\PropelException
+     */
+    public function countSouscriptionassurances(?Criteria $criteria = null, bool $distinct = false, ?ConnectionInterface $con = null): int
+    {
+        $partial = $this->collSouscriptionassurancesPartial && !$this->isNew();
+        if (null === $this->collSouscriptionassurances || null !== $criteria || $partial) {
+            if ($this->isNew() && null === $this->collSouscriptionassurances) {
+                return 0;
+            }
+
+            if ($partial && !$criteria) {
+                return count($this->getSouscriptionassurances());
+            }
+
+            $query = ChildSouscriptionassuranceQuery::create(null, $criteria);
+            if ($distinct) {
+                $query->distinct();
+            }
+
+            return $query
+                ->filterByReservation($this)
+                ->count($con);
+        }
+
+        return count($this->collSouscriptionassurances);
+    }
+
+    /**
+     * Method called to associate a ChildSouscriptionassurance object to this object
+     * through the ChildSouscriptionassurance foreign key attribute.
+     *
+     * @param ChildSouscriptionassurance $l ChildSouscriptionassurance
+     * @return $this The current object (for fluent API support)
+     */
+    public function addSouscriptionassurance(ChildSouscriptionassurance $l)
+    {
+        if ($this->collSouscriptionassurances === null) {
+            $this->initSouscriptionassurances();
+            $this->collSouscriptionassurancesPartial = true;
+        }
+
+        if (!$this->collSouscriptionassurances->contains($l)) {
+            $this->doAddSouscriptionassurance($l);
+
+            if ($this->souscriptionassurancesScheduledForDeletion and $this->souscriptionassurancesScheduledForDeletion->contains($l)) {
+                $this->souscriptionassurancesScheduledForDeletion->remove($this->souscriptionassurancesScheduledForDeletion->search($l));
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @param ChildSouscriptionassurance $souscriptionassurance The ChildSouscriptionassurance object to add.
+     */
+    protected function doAddSouscriptionassurance(ChildSouscriptionassurance $souscriptionassurance): void
+    {
+        $this->collSouscriptionassurances[]= $souscriptionassurance;
+        $souscriptionassurance->setReservation($this);
+    }
+
+    /**
+     * @param ChildSouscriptionassurance $souscriptionassurance The ChildSouscriptionassurance object to remove.
+     * @return $this The current object (for fluent API support)
+     */
+    public function removeSouscriptionassurance(ChildSouscriptionassurance $souscriptionassurance)
+    {
+        if ($this->getSouscriptionassurances()->contains($souscriptionassurance)) {
+            $pos = $this->collSouscriptionassurances->search($souscriptionassurance);
+            $this->collSouscriptionassurances->remove($pos);
+            if (null === $this->souscriptionassurancesScheduledForDeletion) {
+                $this->souscriptionassurancesScheduledForDeletion = clone $this->collSouscriptionassurances;
+                $this->souscriptionassurancesScheduledForDeletion->clear();
+            }
+            $this->souscriptionassurancesScheduledForDeletion[]= clone $souscriptionassurance;
+            $souscriptionassurance->setReservation(null);
+        }
+
+        return $this;
+    }
+
+
+    /**
+     * If this collection has already been initialized with
+     * an identical criteria, it returns the collection.
+     * Otherwise if this Reservation is new, it will return
+     * an empty collection; or if this Reservation has previously
+     * been saved, it will retrieve related Souscriptionassurances from storage.
+     *
+     * This method is protected by default in order to keep the public
+     * api reasonable.  You can provide public methods for those you
+     * actually need in Reservation.
+     *
+     * @param Criteria $criteria optional Criteria object to narrow the query
+     * @param ConnectionInterface $con optional connection object
+     * @param string $joinBehavior optional join type to use (defaults to Criteria::LEFT_JOIN)
+     * @return ObjectCollection|ChildSouscriptionassurance[] List of ChildSouscriptionassurance objects
+     * @phpstan-return ObjectCollection&\Traversable<ChildSouscriptionassurance}> List of ChildSouscriptionassurance objects
+     */
+    public function getSouscriptionassurancesJoinTypeassurance(?Criteria $criteria = null, ?ConnectionInterface $con = null, $joinBehavior = Criteria::LEFT_JOIN)
+    {
+        $query = ChildSouscriptionassuranceQuery::create(null, $criteria);
+        $query->joinWith('Typeassurance', $joinBehavior);
+
+        return $this->getSouscriptionassurances($query, $con);
+    }
+
+    /**
      * Clears the current object, sets all attributes to their default values and removes
      * outgoing references as well as back-references (from other objects to this one. Results probably in a database
      * change of those foreign objects when you call `save` there).
@@ -2444,9 +2770,15 @@ abstract class Reservation implements ActiveRecordInterface
                     $o->clearAllReferences($deep);
                 }
             }
+            if ($this->collSouscriptionassurances) {
+                foreach ($this->collSouscriptionassurances as $o) {
+                    $o->clearAllReferences($deep);
+                }
+            }
         } // if ($deep)
 
         $this->collReservers = null;
+        $this->collSouscriptionassurances = null;
         $this->aUtilisateur = null;
         $this->aVilleRelatedByCodevillemisedispo = null;
         $this->aVilleRelatedByCodevillerendre = null;

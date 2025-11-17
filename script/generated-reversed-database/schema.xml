@@ -83,6 +83,27 @@
       <parameter name="Engine" value="InnoDB"/>
     </vendor>
   </table>
+  <table name="souscriptionAssurance" idMethod="native" phpName="Souscriptionassurance">
+    <column name="id" phpName="Id" type="INTEGER" primaryKey="true" autoIncrement="true" required="true"/>
+    <column name="dateSouscription" phpName="Datesouscription" type="DATE"/>
+    <column name="idTypeAssurance" phpName="Idtypeassurance" type="INTEGER" required="true"/>
+    <column name="codeReservation" phpName="Codereservation" type="INTEGER" required="true"/>
+    <foreign-key foreignTable="typeAssurance" name="souscriptionAssurance_ibfk_1">
+      <reference local="idTypeAssurance" foreign="id"/>
+    </foreign-key>
+    <foreign-key foreignTable="reservation" name="souscriptionAssurance_ibfk_2">
+      <reference local="codeReservation" foreign="codeReservation"/>
+    </foreign-key>
+    <index name="idTypeAssurance">
+      <index-column name="idTypeAssurance"/>
+    </index>
+    <index name="codeReservation">
+      <index-column name="codeReservation"/>
+    </index>
+    <vendor type="mysql">
+      <parameter name="Engine" value="InnoDB"/>
+    </vendor>
+  </table>
   <table name="tarificationContainer" idMethod="native" phpName="Tarificationcontainer">
     <column name="codeDuree" phpName="Codeduree" type="VARCHAR" size="20" primaryKey="true" required="true"/>
     <column name="numTypeContainer" phpName="Numtypecontainer" type="SMALLINT" primaryKey="true" required="true"/>
@@ -96,6 +117,15 @@
     <index name="numTypeContainer">
       <index-column name="numTypeContainer"/>
     </index>
+    <vendor type="mysql">
+      <parameter name="Engine" value="InnoDB"/>
+    </vendor>
+  </table>
+  <table name="typeAssurance" idMethod="native" phpName="Typeassurance">
+    <column name="id" phpName="Id" type="INTEGER" primaryKey="true" autoIncrement="true" required="true"/>
+    <column name="nom" phpName="Nom" type="VARCHAR" size="100" required="true"/>
+    <column name="description" phpName="Description" type="LONGVARCHAR"/>
+    <column name="dateCreation" phpName="Datecreation" type="DATE"/>
     <vendor type="mysql">
       <parameter name="Engine" value="InnoDB"/>
     </vendor>

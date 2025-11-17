@@ -30,11 +30,11 @@
                         </li>
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">RÃ©servation</a>
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Réservation</a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="{{route('r-saisirReservation')}}">Effectuer une rÃ©servation</a></li>
-                                <li><a class="dropdown-item" href="{{route('r-consulterLesReservations')}}">Consulter vos rÃ©servations</a></li>
-                                <li><a class="dropdown-item" href="{{route('r-rechercherUneReservation')}}">Rechercher une rÃ©servation</a></li>
+                                <li><a class="dropdown-item" href="{{route('r-saisirReservation')}}">Effectuer une réservation</a></li>
+                                <li><a class="dropdown-item" href="{{route('r-consulterLesReservations')}}">Consulter vos réservations</a></li>
+                                <li><a class="dropdown-item" href="{{route('r-rechercherUneReservation')}}">Rechercher une réservation</a></li>
                             </ul>
                         </li>
                         <li class="nav-item dropdown">
@@ -47,8 +47,14 @@
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Tableau de bord</a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="#">Nombre de rÃ©servations (par mois)</a></li>
-                                <li><a class="dropdown-item" href="#">RÃ©partition gÃ©ographique (par lieu de mise Ã  disposition)</a></li>
+                                <li><a class="dropdown-item" href="{{ route('r-nombreDeReservationParMois')}}">Nombre de réservations (par mois)</a></li>
+                                <li><a class="dropdown-item" href="#">Répartition géographique (par lieu de mise à  disposition)</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Assurance</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{{ route('r-consultationAssurance')}}">Consulter les assurances</a></li>
                             </ul>
                         </li>
 
@@ -59,7 +65,7 @@
 
                 </div>
                 <div class="me-3 ">
-                    <a class="btn btn-primary btn-sm" href="{{route('r-deconnexion')}}" role="button">DÃ©connexion</a>
+                    <a class="btn btn-primary btn-sm" href="{{route('r-deconnexion')}}" role="button">Déconnexion</a>
                     
                 </div>
                 @endif

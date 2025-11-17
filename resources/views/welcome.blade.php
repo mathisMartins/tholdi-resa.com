@@ -49,6 +49,12 @@
                                 <li><a class="dropdown-item" href="#">Répartition géographique (par lieu de mise à disposition)</a></li>
                             </ul>
                         </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Assurance</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{{ route('r-consultationAssurance')}}">Consulter les assurances</a></li>
+                            </ul>
+                        </li>
                     </ul>         
                 </div>
                 <div class="me-3 ">

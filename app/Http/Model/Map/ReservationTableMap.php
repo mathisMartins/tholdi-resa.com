@@ -345,6 +345,13 @@ class ReservationTableMap extends TableMap
     1 => ':codeReservation',
   ),
 ), null, null, 'Reservers', false);
+        $this->addRelation('Souscriptionassurance', '\\App\\Http\\Model\\Souscriptionassurance', RelationMap::ONE_TO_MANY, array (
+  0 =>
+  array (
+    0 => ':codeReservation',
+    1 => ':codeReservation',
+  ),
+), null, null, 'Souscriptionassurances', false);
     }
 
     /**

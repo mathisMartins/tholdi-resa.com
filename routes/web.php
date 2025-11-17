@@ -2,6 +2,8 @@
 use App\Http\Controllers\AuthentificationController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ReservationController;
+use App\Http\Controllers\TableauDeBordController;
+use App\Http\Controllers\AssuranceController;
 //use App\Http\Model\PaysQuery ;
 //
 //$collectionDePays = PaysQuery::create()->find();
@@ -44,4 +46,14 @@ Route::group(['prefix' => 'reservation','middleware'=>['verify.propel.authentifi
             ->name('r-rechercherUneReservation');
     Route::post('resultatRechercheReservation', [ReservationController::class, 'resultatRechercheReservation'])
             ->name('r-resultatRechercheReservation');
+});
+
+Route::group(['prefix' => 'tableauDeBord'], function () {
+    Route::get('nombreDeReservationParMois', [TableauDeBordController::class, 'nombreDeReservationParMois'])
+            ->name('r-nombreDeReservationParMois');
+});
+
+Route::group(['prefix' => 'assurance'], function () {
+    Route::get('consultationTypeAssurance', [AssuranceController::class, 'consultationTypeAssurance'])
+            ->name('r-consultationAssurance');
 });
