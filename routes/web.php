@@ -56,4 +56,9 @@ Route::group(['prefix' => 'tableauDeBord'], function () {
 Route::group(['prefix' => 'assurance'], function () {
     Route::get('consultationTypeAssurance', [AssuranceController::class, 'consultationTypeAssurance'])
             ->name('r-consultationAssurance');
+    Route::get('saisirTypeAssurance', [AssuranceController::class, 'saisirTypeAssurance'])
+            ->name('r-saisirAssurance');
+    Route::post('ajouterTypeAssurance', [AssuranceController::class, 'ajouterTypeAssurance'])
+            ->name('r-ajouterTypeAssurance');
+    
 });

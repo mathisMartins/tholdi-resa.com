@@ -4,20 +4,42 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Model\TypeassuranceQuery;
-use App\Http\Model\Typeassurance;
-use Propel\Runtime\Propel;
+use App\Http\Model\ReservationQuery;
+use App\Http\Model\Souscriptionassurance;
+
 
 class AssuranceController extends Controller
 {
     
-    public function consultationTypeAssurance(Request $request){
+    public function consultationTypeAssurance(){
         $collectionTypeAssurance = TypeassuranceQuery::create()
-                
                 ->find();
-
-        
-        
         return view('assurance.consultationTypeAssurance',
                 ['collectionTypeAssurance' => $collectionTypeAssurance]);
     }
+    
+    public function saisirTypeAssurance() {        
+        $collectionTypeAssurance = TypeassuranceQuery::create()->find();
+        $collectionReservation = ReservationQuery::create()->find();
+        return view('assurance.ajoutTypeAssurance',    ['collectionTypeAssurance' => $collectionTypeAssurance], ['collectionReservation' => $collectionReservation]);
+    }
+    
+    
+    public function ajouterTypeAssurance(Request $request) {
+        $idTypeAssurance = $request->input('idTypeAssurance');
+        $numeroReservation = $request->input('numeroReservation');
+        $uneSouscriptionAssurance = new Souscriptionassurance();
+        $uneSouscriptionAssurance->setDatesouscription(date("Y-m-d H:i:s"));
+        $uneSouscriptionAssurance->setIdtypeassurance($idTypeAssurance);
+        $uneSouscriptionAssurance->setCodereservation($numeroReservation);
+        
+        
+        $uneSouscriptionAssurance->save();
+
+        $view = view('welcome');
+
+        return $view;
+    }
+    
+    
 }

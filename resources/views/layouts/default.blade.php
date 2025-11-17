@@ -55,6 +55,7 @@
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Assurance</a>
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="{{ route('r-consultationAssurance')}}">Consulter les assurances</a></li>
+                                <li><a class="dropdown-item" href="{{ route('r-saisirAssurance')}}">Ajouter une assurance</a></li>
                             </ul>
                         </li>
 
