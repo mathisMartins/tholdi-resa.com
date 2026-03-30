@@ -55,6 +55,12 @@ class ReservationController extends Controller
         $commentaire = $request -> input('commentaire');
         $compteUtilisateur = $request->session()->get('utilisateur');
         $code = $compteUtilisateur->getCodeutilisateur();
+        $nom = $compteUtilisateur ->getRaisonsociale();
+        $troisPremiere = substr($nom, 0, 3);
+        $troisPremiereMaj = strtoupper($troisPremiere);
+        $nbResa = $this-> nbReservation($request);
+        $date = date("d-m-y");
+        $referenceReservation = $troisPremiereMaj.$nbResa.$date;
         $uneReservation = new Reservation();
         $uneReservation->setCodeutilisateur($code);
         $uneReservation->setDatedebutreservation($dateDebutReservation);
@@ -65,6 +71,7 @@ class ReservationController extends Controller
         $uneReservation->setDatereservation(date("Y-m-d H:i:s"));
         $uneReservation->setmodeTransit($modeTransit);
         $uneReservation->setcommentaire($commentaire);
+        $uneReservation->setReferenceReservation($referenceReservation);
         
         $request->session()->put("reservation", $uneReservation);
 
@@ -139,5 +146,13 @@ class ReservationController extends Controller
 
         return view('reservation.consulterReservations',
                 ['collectionReservation' => $collectionReservation]);
+    }
+    
+    public function nbReservation(Request $request){
+        $CollectionReservation = ReservationQuery::create()
+                ->filterByUtilisateur($request->session()->get('utilisateur'))
+                ->find();
+        $nbCollectionReservation = strval(count($CollectionReservation )+1);
+        return $nbCollectionReservation;
     }
 }

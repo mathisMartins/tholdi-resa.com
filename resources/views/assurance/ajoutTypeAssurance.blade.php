@@ -22,8 +22,8 @@
                     <div class="col mb-2">
                             <label for="codeRerservation">Saisir un numero de réservation</label> 
                         <div class="col mb-2">
-                            <select class="custom-select" id="codeRerservation" name="codeRerservation">
-                                @foreach($collectionReservation as $uneReservation) 
+                            <select class="custom-select" id="numeroReservation" name="numeroReservation">
+                                @foreach($collectionReservation as $uneReservation)                         
                                 <option value="{{ $uneReservation->getCodeReservation() }}"> 
                                     {{$uneReservation->getCodeReservation()}}
                                 </option>

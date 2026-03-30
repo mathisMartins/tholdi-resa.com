@@ -33,6 +33,7 @@ use Propel\Runtime\Exception\PropelException;
  * @method     ChildUtilisateurQuery orderByProfil($order = Criteria::ASC) Order by the profil column
  * @method     ChildUtilisateurQuery orderByNombredetentativesdeconnexion($order = Criteria::ASC) Order by the nombreDeTentativesDeConnexion column
  * @method     ChildUtilisateurQuery orderByDernieretentativedeconnexionnonvalide($order = Criteria::ASC) Order by the derniereTentativeDeConnexionNonValide column
+ * @method     ChildUtilisateurQuery orderByTotpSecret($order = Criteria::ASC) Order by the totp_secret column
  *
  * @method     ChildUtilisateurQuery groupByCodeutilisateur() Group by the codeUtilisateur column
  * @method     ChildUtilisateurQuery groupByRaisonsociale() Group by the raisonSociale column
@@ -48,6 +49,7 @@ use Propel\Runtime\Exception\PropelException;
  * @method     ChildUtilisateurQuery groupByProfil() Group by the profil column
  * @method     ChildUtilisateurQuery groupByNombredetentativesdeconnexion() Group by the nombreDeTentativesDeConnexion column
  * @method     ChildUtilisateurQuery groupByDernieretentativedeconnexionnonvalide() Group by the derniereTentativeDeConnexionNonValide column
+ * @method     ChildUtilisateurQuery groupByTotpSecret() Group by the totp_secret column
  *
  * @method     ChildUtilisateurQuery leftJoin($relation) Adds a LEFT JOIN clause to the query
  * @method     ChildUtilisateurQuery rightJoin($relation) Adds a RIGHT JOIN clause to the query
@@ -96,6 +98,7 @@ use Propel\Runtime\Exception\PropelException;
  * @method     ChildUtilisateur|null findOneByProfil(string $profil) Return the first ChildUtilisateur filtered by the profil column
  * @method     ChildUtilisateur|null findOneByNombredetentativesdeconnexion(int $nombreDeTentativesDeConnexion) Return the first ChildUtilisateur filtered by the nombreDeTentativesDeConnexion column
  * @method     ChildUtilisateur|null findOneByDernieretentativedeconnexionnonvalide(string $derniereTentativeDeConnexionNonValide) Return the first ChildUtilisateur filtered by the derniereTentativeDeConnexionNonValide column
+ * @method     ChildUtilisateur|null findOneByTotpSecret(string $totp_secret) Return the first ChildUtilisateur filtered by the totp_secret column
  *
  * @method     ChildUtilisateur requirePk($key, ?ConnectionInterface $con = null) Return the ChildUtilisateur by primary key and throws \Propel\Runtime\Exception\EntityNotFoundException when not found
  * @method     ChildUtilisateur requireOne(?ConnectionInterface $con = null) Return the first ChildUtilisateur matching the query and throws \Propel\Runtime\Exception\EntityNotFoundException when not found
@@ -114,6 +117,7 @@ use Propel\Runtime\Exception\PropelException;
  * @method     ChildUtilisateur requireOneByProfil(string $profil) Return the first ChildUtilisateur filtered by the profil column and throws \Propel\Runtime\Exception\EntityNotFoundException when not found
  * @method     ChildUtilisateur requireOneByNombredetentativesdeconnexion(int $nombreDeTentativesDeConnexion) Return the first ChildUtilisateur filtered by the nombreDeTentativesDeConnexion column and throws \Propel\Runtime\Exception\EntityNotFoundException when not found
  * @method     ChildUtilisateur requireOneByDernieretentativedeconnexionnonvalide(string $derniereTentativeDeConnexionNonValide) Return the first ChildUtilisateur filtered by the derniereTentativeDeConnexionNonValide column and throws \Propel\Runtime\Exception\EntityNotFoundException when not found
+ * @method     ChildUtilisateur requireOneByTotpSecret(string $totp_secret) Return the first ChildUtilisateur filtered by the totp_secret column and throws \Propel\Runtime\Exception\EntityNotFoundException when not found
  *
  * @method     ChildUtilisateur[]|Collection find(?ConnectionInterface $con = null) Return ChildUtilisateur objects based on current ModelCriteria
  * @psalm-method Collection&\Traversable<ChildUtilisateur> find(?ConnectionInterface $con = null) Return ChildUtilisateur objects based on current ModelCriteria
@@ -146,6 +150,8 @@ use Propel\Runtime\Exception\PropelException;
  * @psalm-method Collection&\Traversable<ChildUtilisateur> findByNombredetentativesdeconnexion(int|array<int> $nombreDeTentativesDeConnexion) Return ChildUtilisateur objects filtered by the nombreDeTentativesDeConnexion column
  * @method     ChildUtilisateur[]|Collection findByDernieretentativedeconnexionnonvalide(string|array<string> $derniereTentativeDeConnexionNonValide) Return ChildUtilisateur objects filtered by the derniereTentativeDeConnexionNonValide column
  * @psalm-method Collection&\Traversable<ChildUtilisateur> findByDernieretentativedeconnexionnonvalide(string|array<string> $derniereTentativeDeConnexionNonValide) Return ChildUtilisateur objects filtered by the derniereTentativeDeConnexionNonValide column
+ * @method     ChildUtilisateur[]|Collection findByTotpSecret(string|array<string> $totp_secret) Return ChildUtilisateur objects filtered by the totp_secret column
+ * @psalm-method Collection&\Traversable<ChildUtilisateur> findByTotpSecret(string|array<string> $totp_secret) Return ChildUtilisateur objects filtered by the totp_secret column
  *
  * @method     ChildUtilisateur[]|\Propel\Runtime\Util\PropelModelPager paginate($page = 1, $maxPerPage = 10, ?ConnectionInterface $con = null) Issue a SELECT query based on the current ModelCriteria and uses a page and a maximum number of results per page to compute an offset and a limit
  * @psalm-method \Propel\Runtime\Util\PropelModelPager&\Traversable<ChildUtilisateur> paginate($page = 1, $maxPerPage = 10, ?ConnectionInterface $con = null) Issue a SELECT query based on the current ModelCriteria and uses a page and a maximum number of results per page to compute an offset and a limit
@@ -245,7 +251,7 @@ abstract class UtilisateurQuery extends ModelCriteria
      */
     protected function findPkSimple($key, ConnectionInterface $con)
     {
-        $sql = 'SELECT codeUtilisateur, raisonSociale, adresse, cp, ville, adrMel, telephone, contact, codePays, identifiant, password, profil, nombreDeTentativesDeConnexion, derniereTentativeDeConnexionNonValide FROM utilisateur WHERE codeUtilisateur = :p0';
+        $sql = 'SELECT codeUtilisateur, raisonSociale, adresse, cp, ville, adrMel, telephone, contact, codePays, identifiant, password, profil, nombreDeTentativesDeConnexion, derniereTentativeDeConnexionNonValide, totp_secret FROM utilisateur WHERE codeUtilisateur = :p0';
         try {
             $stmt = $con->prepare($sql);
             $stmt->bindValue(':p0', $key, PDO::PARAM_INT);
@@ -774,6 +780,34 @@ abstract class UtilisateurQuery extends ModelCriteria
         }
 
         $this->addUsingAlias(UtilisateurTableMap::COL_DERNIERETENTATIVEDECONNEXIONNONVALIDE, $dernieretentativedeconnexionnonvalide, $comparison);
+
+        return $this;
+    }
+
+    /**
+     * Filter the query on the totp_secret column
+     *
+     * Example usage:
+     * <code>
+     * $query->filterByTotpSecret('fooValue');   // WHERE totp_secret = 'fooValue'
+     * $query->filterByTotpSecret('%fooValue%', Criteria::LIKE); // WHERE totp_secret LIKE '%fooValue%'
+     * $query->filterByTotpSecret(['foo', 'bar']); // WHERE totp_secret IN ('foo', 'bar')
+     * </code>
+     *
+     * @param string|string[] $totpSecret The value to use as filter.
+     * @param string|null $comparison Operator to use for the column comparison, defaults to Criteria::EQUAL
+     *
+     * @return $this The current query, for fluid interface
+     */
+    public function filterByTotpSecret($totpSecret = null, ?string $comparison = null)
+    {
+        if (null === $comparison) {
+            if (is_array($totpSecret)) {
+                $comparison = Criteria::IN;
+            }
+        }
+
+        $this->addUsingAlias(UtilisateurTableMap::COL_TOTP_SECRET, $totpSecret, $comparison);
 
         return $this;
     }

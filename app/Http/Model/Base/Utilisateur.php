@@ -171,6 +171,13 @@ abstract class Utilisateur implements ActiveRecordInterface
     protected $dernieretentativedeconnexionnonvalide;
 
     /**
+     * The value for the totp_secret field.
+     *
+     * @var        string|null
+     */
+    protected $totp_secret;
+
+    /**
      * @var        ChildPays
      */
     protected $aPays;
@@ -590,6 +597,16 @@ abstract class Utilisateur implements ActiveRecordInterface
     }
 
     /**
+     * Get the [totp_secret] column value.
+     *
+     * @return string|null
+     */
+    public function getTotpSecret()
+    {
+        return $this->totp_secret;
+    }
+
+    /**
      * Set the value of [codeutilisateur] column.
      *
      * @param int $v New value
@@ -874,6 +891,26 @@ abstract class Utilisateur implements ActiveRecordInterface
     }
 
     /**
+     * Set the value of [totp_secret] column.
+     *
+     * @param string|null $v New value
+     * @return $this The current object (for fluent API support)
+     */
+    public function setTotpSecret($v)
+    {
+        if ($v !== null) {
+            $v = (string) $v;
+        }
+
+        if ($this->totp_secret !== $v) {
+            $this->totp_secret = $v;
+            $this->modifiedColumns[UtilisateurTableMap::COL_TOTP_SECRET] = true;
+        }
+
+        return $this;
+    }
+
+    /**
      * Indicates whether the columns in this object are only set to default values.
      *
      * This method can be used in conjunction with isModified() to indicate whether an object is both
@@ -962,6 +999,9 @@ abstract class Utilisateur implements ActiveRecordInterface
             }
             $this->dernieretentativedeconnexionnonvalide = (null !== $col) ? PropelDateTime::newInstance($col, null, 'DateTime') : null;
 
+            $col = $row[TableMap::TYPE_NUM == $indexType ? 14 + $startcol : UtilisateurTableMap::translateFieldName('TotpSecret', TableMap::TYPE_PHPNAME, $indexType)];
+            $this->totp_secret = (null !== $col) ? (string) $col : null;
+
             $this->resetModified();
             $this->setNew(false);
 
@@ -969,7 +1009,7 @@ abstract class Utilisateur implements ActiveRecordInterface
                 $this->ensureConsistency();
             }
 
-            return $startcol + 14; // 14 = UtilisateurTableMap::NUM_HYDRATE_COLUMNS.
+            return $startcol + 15; // 15 = UtilisateurTableMap::NUM_HYDRATE_COLUMNS.
 
         } catch (Exception $e) {
             throw new PropelException(sprintf('Error populating %s object', '\\App\\Http\\Model\\Utilisateur'), 0, $e);
@@ -1248,6 +1288,9 @@ abstract class Utilisateur implements ActiveRecordInterface
         if ($this->isColumnModified(UtilisateurTableMap::COL_DERNIERETENTATIVEDECONNEXIONNONVALIDE)) {
             $modifiedColumns[':p' . $index++]  = 'derniereTentativeDeConnexionNonValide';
         }
+        if ($this->isColumnModified(UtilisateurTableMap::COL_TOTP_SECRET)) {
+            $modifiedColumns[':p' . $index++]  = 'totp_secret';
+        }
 
         $sql = sprintf(
             'INSERT INTO utilisateur (%s) VALUES (%s)',
@@ -1313,6 +1356,10 @@ abstract class Utilisateur implements ActiveRecordInterface
                         break;
                     case 'derniereTentativeDeConnexionNonValide':
                         $stmt->bindValue($identifier, $this->dernieretentativedeconnexionnonvalide ? $this->dernieretentativedeconnexionnonvalide->format("Y-m-d H:i:s.u") : null, PDO::PARAM_STR);
+
+                        break;
+                    case 'totp_secret':
+                        $stmt->bindValue($identifier, $this->totp_secret, PDO::PARAM_STR);
 
                         break;
                 }
@@ -1419,6 +1466,9 @@ abstract class Utilisateur implements ActiveRecordInterface
             case 13:
                 return $this->getDernieretentativedeconnexionnonvalide();
 
+            case 14:
+                return $this->getTotpSecret();
+
             default:
                 return null;
         } // switch()
@@ -1461,6 +1511,7 @@ abstract class Utilisateur implements ActiveRecordInterface
             $keys[11] => $this->getProfil(),
             $keys[12] => $this->getNombredetentativesdeconnexion(),
             $keys[13] => $this->getDernieretentativedeconnexionnonvalide(),
+            $keys[14] => $this->getTotpSecret(),
         ];
         if ($result[$keys[13]] instanceof \DateTimeInterface) {
             $result[$keys[13]] = $result[$keys[13]]->format('Y-m-d H:i:s.u');
@@ -1580,6 +1631,9 @@ abstract class Utilisateur implements ActiveRecordInterface
             case 13:
                 $this->setDernieretentativedeconnexionnonvalide($value);
                 break;
+            case 14:
+                $this->setTotpSecret($value);
+                break;
         } // switch()
 
         return $this;
@@ -1647,6 +1701,9 @@ abstract class Utilisateur implements ActiveRecordInterface
         }
         if (array_key_exists($keys[13], $arr)) {
             $this->setDernieretentativedeconnexionnonvalide($arr[$keys[13]]);
+        }
+        if (array_key_exists($keys[14], $arr)) {
+            $this->setTotpSecret($arr[$keys[14]]);
         }
 
         return $this;
@@ -1732,6 +1789,9 @@ abstract class Utilisateur implements ActiveRecordInterface
         }
         if ($this->isColumnModified(UtilisateurTableMap::COL_DERNIERETENTATIVEDECONNEXIONNONVALIDE)) {
             $criteria->add(UtilisateurTableMap::COL_DERNIERETENTATIVEDECONNEXIONNONVALIDE, $this->dernieretentativedeconnexionnonvalide);
+        }
+        if ($this->isColumnModified(UtilisateurTableMap::COL_TOTP_SECRET)) {
+            $criteria->add(UtilisateurTableMap::COL_TOTP_SECRET, $this->totp_secret);
         }
 
         return $criteria;
@@ -1834,6 +1894,7 @@ abstract class Utilisateur implements ActiveRecordInterface
         $copyObj->setProfil($this->getProfil());
         $copyObj->setNombredetentativesdeconnexion($this->getNombredetentativesdeconnexion());
         $copyObj->setDernieretentativedeconnexionnonvalide($this->getDernieretentativedeconnexionnonvalide());
+        $copyObj->setTotpSecret($this->getTotpSecret());
 
         if ($deepCopy) {
             // important: temporarily setNew(false) because this affects the behavior of
@@ -2287,6 +2348,7 @@ abstract class Utilisateur implements ActiveRecordInterface
         $this->profil = null;
         $this->nombredetentativesdeconnexion = null;
         $this->dernieretentativedeconnexionnonvalide = null;
+        $this->totp_secret = null;
         $this->alreadyInSave = false;
         $this->clearAllReferences();
         $this->applyDefaultValues();

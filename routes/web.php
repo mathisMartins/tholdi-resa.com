@@ -60,5 +60,28 @@ Route::group(['prefix' => 'assurance'], function () {
             ->name('r-saisirAssurance');
     Route::post('ajouterTypeAssurance', [AssuranceController::class, 'ajouterTypeAssurance'])
             ->name('r-ajouterTypeAssurance');
+    Route::get('consulterSouscriptionAssurance', [AssuranceController::class, 'consulterSouscriptionAssurance'])
+            ->name('r-consulterSouscriptionAssurance');
     
 });
+
+/*route pour accéder au formulaire de saisie du code à usage unique*/
+Route::get('/verificationTfa', function(){
+    return view('tfa.verificationTfa');
+})->name('r-verificationTfa');
+
+/*route pour vérifier si le code à usage unique saisi est correct*/
+Route::post('/verificationTfa', [AuthentificationController::class, 'verificationTfa'])
+        ->name('r-verificationTfa');
+
+/*route pour accéder au QrCode permettant de configurer son TOTP*/
+Route::get('/configurationTfa', [AuthentificationController::class, 'configurationTfa'])
+        ->name('r-configurationTfa');
+
+/*route pour accéder au QrCode permettant de reconfigurer son TOTP*/
+Route::post('/reConfigurationTfa', [AuthentificationController::class, 'reConfigurationTfa'])
+        ->name('r-reConfigurationTfa');
+
+Route::post('/deconnexion', [AuthentificationController::class, 'deconnexion'])
+        ->name('r-deconnexion');
+

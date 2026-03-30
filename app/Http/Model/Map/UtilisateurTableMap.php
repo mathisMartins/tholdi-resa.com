@@ -63,7 +63,7 @@ class UtilisateurTableMap extends TableMap
     /**
      * The total number of columns
      */
-    public const NUM_COLUMNS = 14;
+    public const NUM_COLUMNS = 15;
 
     /**
      * The number of lazy-loaded columns
@@ -73,7 +73,7 @@ class UtilisateurTableMap extends TableMap
     /**
      * The number of columns to hydrate (NUM_COLUMNS - NUM_LAZY_LOAD_COLUMNS)
      */
-    public const NUM_HYDRATE_COLUMNS = 14;
+    public const NUM_HYDRATE_COLUMNS = 15;
 
     /**
      * the column name for the codeUtilisateur field
@@ -146,6 +146,11 @@ class UtilisateurTableMap extends TableMap
     public const COL_DERNIERETENTATIVEDECONNEXIONNONVALIDE = 'utilisateur.derniereTentativeDeConnexionNonValide';
 
     /**
+     * the column name for the totp_secret field
+     */
+    public const COL_TOTP_SECRET = 'utilisateur.totp_secret';
+
+    /**
      * The default string format for model objects of the related table
      */
     public const DEFAULT_STRING_FORMAT = 'YAML';
@@ -159,11 +164,11 @@ class UtilisateurTableMap extends TableMap
      * @var array<string, mixed>
      */
     protected static $fieldNames = [
-        self::TYPE_PHPNAME       => ['Codeutilisateur', 'Raisonsociale', 'Adresse', 'Cp', 'Ville', 'Adrmel', 'Telephone', 'Contact', 'Codepays', 'Identifiant', 'Password', 'Profil', 'Nombredetentativesdeconnexion', 'Dernieretentativedeconnexionnonvalide', ],
-        self::TYPE_CAMELNAME     => ['codeutilisateur', 'raisonsociale', 'adresse', 'cp', 'ville', 'adrmel', 'telephone', 'contact', 'codepays', 'identifiant', 'password', 'profil', 'nombredetentativesdeconnexion', 'dernieretentativedeconnexionnonvalide', ],
-        self::TYPE_COLNAME       => [UtilisateurTableMap::COL_CODEUTILISATEUR, UtilisateurTableMap::COL_RAISONSOCIALE, UtilisateurTableMap::COL_ADRESSE, UtilisateurTableMap::COL_CP, UtilisateurTableMap::COL_VILLE, UtilisateurTableMap::COL_ADRMEL, UtilisateurTableMap::COL_TELEPHONE, UtilisateurTableMap::COL_CONTACT, UtilisateurTableMap::COL_CODEPAYS, UtilisateurTableMap::COL_IDENTIFIANT, UtilisateurTableMap::COL_PASSWORD, UtilisateurTableMap::COL_PROFIL, UtilisateurTableMap::COL_NOMBREDETENTATIVESDECONNEXION, UtilisateurTableMap::COL_DERNIERETENTATIVEDECONNEXIONNONVALIDE, ],
-        self::TYPE_FIELDNAME     => ['codeUtilisateur', 'raisonSociale', 'adresse', 'cp', 'ville', 'adrMel', 'telephone', 'contact', 'codePays', 'identifiant', 'password', 'profil', 'nombreDeTentativesDeConnexion', 'derniereTentativeDeConnexionNonValide', ],
-        self::TYPE_NUM           => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, ]
+        self::TYPE_PHPNAME       => ['Codeutilisateur', 'Raisonsociale', 'Adresse', 'Cp', 'Ville', 'Adrmel', 'Telephone', 'Contact', 'Codepays', 'Identifiant', 'Password', 'Profil', 'Nombredetentativesdeconnexion', 'Dernieretentativedeconnexionnonvalide', 'TotpSecret', ],
+        self::TYPE_CAMELNAME     => ['codeutilisateur', 'raisonsociale', 'adresse', 'cp', 'ville', 'adrmel', 'telephone', 'contact', 'codepays', 'identifiant', 'password', 'profil', 'nombredetentativesdeconnexion', 'dernieretentativedeconnexionnonvalide', 'totpSecret', ],
+        self::TYPE_COLNAME       => [UtilisateurTableMap::COL_CODEUTILISATEUR, UtilisateurTableMap::COL_RAISONSOCIALE, UtilisateurTableMap::COL_ADRESSE, UtilisateurTableMap::COL_CP, UtilisateurTableMap::COL_VILLE, UtilisateurTableMap::COL_ADRMEL, UtilisateurTableMap::COL_TELEPHONE, UtilisateurTableMap::COL_CONTACT, UtilisateurTableMap::COL_CODEPAYS, UtilisateurTableMap::COL_IDENTIFIANT, UtilisateurTableMap::COL_PASSWORD, UtilisateurTableMap::COL_PROFIL, UtilisateurTableMap::COL_NOMBREDETENTATIVESDECONNEXION, UtilisateurTableMap::COL_DERNIERETENTATIVEDECONNEXIONNONVALIDE, UtilisateurTableMap::COL_TOTP_SECRET, ],
+        self::TYPE_FIELDNAME     => ['codeUtilisateur', 'raisonSociale', 'adresse', 'cp', 'ville', 'adrMel', 'telephone', 'contact', 'codePays', 'identifiant', 'password', 'profil', 'nombreDeTentativesDeConnexion', 'derniereTentativeDeConnexionNonValide', 'totp_secret', ],
+        self::TYPE_NUM           => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, ]
     ];
 
     /**
@@ -175,11 +180,11 @@ class UtilisateurTableMap extends TableMap
      * @var array<string, mixed>
      */
     protected static $fieldKeys = [
-        self::TYPE_PHPNAME       => ['Codeutilisateur' => 0, 'Raisonsociale' => 1, 'Adresse' => 2, 'Cp' => 3, 'Ville' => 4, 'Adrmel' => 5, 'Telephone' => 6, 'Contact' => 7, 'Codepays' => 8, 'Identifiant' => 9, 'Password' => 10, 'Profil' => 11, 'Nombredetentativesdeconnexion' => 12, 'Dernieretentativedeconnexionnonvalide' => 13, ],
-        self::TYPE_CAMELNAME     => ['codeutilisateur' => 0, 'raisonsociale' => 1, 'adresse' => 2, 'cp' => 3, 'ville' => 4, 'adrmel' => 5, 'telephone' => 6, 'contact' => 7, 'codepays' => 8, 'identifiant' => 9, 'password' => 10, 'profil' => 11, 'nombredetentativesdeconnexion' => 12, 'dernieretentativedeconnexionnonvalide' => 13, ],
-        self::TYPE_COLNAME       => [UtilisateurTableMap::COL_CODEUTILISATEUR => 0, UtilisateurTableMap::COL_RAISONSOCIALE => 1, UtilisateurTableMap::COL_ADRESSE => 2, UtilisateurTableMap::COL_CP => 3, UtilisateurTableMap::COL_VILLE => 4, UtilisateurTableMap::COL_ADRMEL => 5, UtilisateurTableMap::COL_TELEPHONE => 6, UtilisateurTableMap::COL_CONTACT => 7, UtilisateurTableMap::COL_CODEPAYS => 8, UtilisateurTableMap::COL_IDENTIFIANT => 9, UtilisateurTableMap::COL_PASSWORD => 10, UtilisateurTableMap::COL_PROFIL => 11, UtilisateurTableMap::COL_NOMBREDETENTATIVESDECONNEXION => 12, UtilisateurTableMap::COL_DERNIERETENTATIVEDECONNEXIONNONVALIDE => 13, ],
-        self::TYPE_FIELDNAME     => ['codeUtilisateur' => 0, 'raisonSociale' => 1, 'adresse' => 2, 'cp' => 3, 'ville' => 4, 'adrMel' => 5, 'telephone' => 6, 'contact' => 7, 'codePays' => 8, 'identifiant' => 9, 'password' => 10, 'profil' => 11, 'nombreDeTentativesDeConnexion' => 12, 'derniereTentativeDeConnexionNonValide' => 13, ],
-        self::TYPE_NUM           => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, ]
+        self::TYPE_PHPNAME       => ['Codeutilisateur' => 0, 'Raisonsociale' => 1, 'Adresse' => 2, 'Cp' => 3, 'Ville' => 4, 'Adrmel' => 5, 'Telephone' => 6, 'Contact' => 7, 'Codepays' => 8, 'Identifiant' => 9, 'Password' => 10, 'Profil' => 11, 'Nombredetentativesdeconnexion' => 12, 'Dernieretentativedeconnexionnonvalide' => 13, 'TotpSecret' => 14, ],
+        self::TYPE_CAMELNAME     => ['codeutilisateur' => 0, 'raisonsociale' => 1, 'adresse' => 2, 'cp' => 3, 'ville' => 4, 'adrmel' => 5, 'telephone' => 6, 'contact' => 7, 'codepays' => 8, 'identifiant' => 9, 'password' => 10, 'profil' => 11, 'nombredetentativesdeconnexion' => 12, 'dernieretentativedeconnexionnonvalide' => 13, 'totpSecret' => 14, ],
+        self::TYPE_COLNAME       => [UtilisateurTableMap::COL_CODEUTILISATEUR => 0, UtilisateurTableMap::COL_RAISONSOCIALE => 1, UtilisateurTableMap::COL_ADRESSE => 2, UtilisateurTableMap::COL_CP => 3, UtilisateurTableMap::COL_VILLE => 4, UtilisateurTableMap::COL_ADRMEL => 5, UtilisateurTableMap::COL_TELEPHONE => 6, UtilisateurTableMap::COL_CONTACT => 7, UtilisateurTableMap::COL_CODEPAYS => 8, UtilisateurTableMap::COL_IDENTIFIANT => 9, UtilisateurTableMap::COL_PASSWORD => 10, UtilisateurTableMap::COL_PROFIL => 11, UtilisateurTableMap::COL_NOMBREDETENTATIVESDECONNEXION => 12, UtilisateurTableMap::COL_DERNIERETENTATIVEDECONNEXIONNONVALIDE => 13, UtilisateurTableMap::COL_TOTP_SECRET => 14, ],
+        self::TYPE_FIELDNAME     => ['codeUtilisateur' => 0, 'raisonSociale' => 1, 'adresse' => 2, 'cp' => 3, 'ville' => 4, 'adrMel' => 5, 'telephone' => 6, 'contact' => 7, 'codePays' => 8, 'identifiant' => 9, 'password' => 10, 'profil' => 11, 'nombreDeTentativesDeConnexion' => 12, 'derniereTentativeDeConnexionNonValide' => 13, 'totp_secret' => 14, ],
+        self::TYPE_NUM           => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, ]
     ];
 
     /**
@@ -284,6 +289,14 @@ class UtilisateurTableMap extends TableMap
         'COL_DERNIERETENTATIVEDECONNEXIONNONVALIDE' => 'DERNIERETENTATIVEDECONNEXIONNONVALIDE',
         'derniereTentativeDeConnexionNonValide' => 'DERNIERETENTATIVEDECONNEXIONNONVALIDE',
         'utilisateur.derniereTentativeDeConnexionNonValide' => 'DERNIERETENTATIVEDECONNEXIONNONVALIDE',
+        'TotpSecret' => 'TOTP_SECRET',
+        'Utilisateur.TotpSecret' => 'TOTP_SECRET',
+        'totpSecret' => 'TOTP_SECRET',
+        'utilisateur.totpSecret' => 'TOTP_SECRET',
+        'UtilisateurTableMap::COL_TOTP_SECRET' => 'TOTP_SECRET',
+        'COL_TOTP_SECRET' => 'TOTP_SECRET',
+        'totp_secret' => 'TOTP_SECRET',
+        'utilisateur.totp_secret' => 'TOTP_SECRET',
     ];
 
     /**
@@ -317,6 +330,7 @@ class UtilisateurTableMap extends TableMap
         $this->addColumn('profil', 'Profil', 'CHAR', true, null, 'client');
         $this->addColumn('nombreDeTentativesDeConnexion', 'Nombredetentativesdeconnexion', 'TINYINT', true, null, 0);
         $this->addColumn('derniereTentativeDeConnexionNonValide', 'Dernieretentativedeconnexionnonvalide', 'DATETIME', false, null, null);
+        $this->addColumn('totp_secret', 'TotpSecret', 'VARCHAR', false, 60, null);
     }
 
     /**
@@ -498,6 +512,7 @@ class UtilisateurTableMap extends TableMap
             $criteria->addSelectColumn(UtilisateurTableMap::COL_PROFIL);
             $criteria->addSelectColumn(UtilisateurTableMap::COL_NOMBREDETENTATIVESDECONNEXION);
             $criteria->addSelectColumn(UtilisateurTableMap::COL_DERNIERETENTATIVEDECONNEXIONNONVALIDE);
+            $criteria->addSelectColumn(UtilisateurTableMap::COL_TOTP_SECRET);
         } else {
             $criteria->addSelectColumn($alias . '.codeUtilisateur');
             $criteria->addSelectColumn($alias . '.raisonSociale');
@@ -513,6 +528,7 @@ class UtilisateurTableMap extends TableMap
             $criteria->addSelectColumn($alias . '.profil');
             $criteria->addSelectColumn($alias . '.nombreDeTentativesDeConnexion');
             $criteria->addSelectColumn($alias . '.derniereTentativeDeConnexionNonValide');
+            $criteria->addSelectColumn($alias . '.totp_secret');
         }
     }
 
@@ -545,6 +561,7 @@ class UtilisateurTableMap extends TableMap
             $criteria->removeSelectColumn(UtilisateurTableMap::COL_PROFIL);
             $criteria->removeSelectColumn(UtilisateurTableMap::COL_NOMBREDETENTATIVESDECONNEXION);
             $criteria->removeSelectColumn(UtilisateurTableMap::COL_DERNIERETENTATIVEDECONNEXIONNONVALIDE);
+            $criteria->removeSelectColumn(UtilisateurTableMap::COL_TOTP_SECRET);
         } else {
             $criteria->removeSelectColumn($alias . '.codeUtilisateur');
             $criteria->removeSelectColumn($alias . '.raisonSociale');
@@ -560,6 +577,7 @@ class UtilisateurTableMap extends TableMap
             $criteria->removeSelectColumn($alias . '.profil');
             $criteria->removeSelectColumn($alias . '.nombreDeTentativesDeConnexion');
             $criteria->removeSelectColumn($alias . '.derniereTentativeDeConnexionNonValide');
+            $criteria->removeSelectColumn($alias . '.totp_secret');
         }
     }
 

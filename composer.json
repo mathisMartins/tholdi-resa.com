@@ -11,7 +11,8 @@
         "laravel/framework": "^8.75",
         "laravel/sanctum": "^2.11",
         "laravel/tinker": "^2.5",
-        "propel/propel": "~2.0@beta"
+        "propel/propel": "~2.0@beta",
+        "robthree/twofactorauth": "^3.0"
     },
     "require-dev": {
         "facade/ignition": "^2.5",

@@ -38,6 +38,7 @@
     <column name="etat" phpName="Etat" type="CHAR" sqlType="enum('Demande de réservation','Demande de réservation validée','Réservation en cours','Réservation terminée','Archivé','Annulé')" required="true" defaultValue="Demande de réservation"/>
     <column name="modeTransit" phpName="Modetransit" type="CHAR" sqlType="enum('ferroviaire','routier','maritime')"/>
     <column name="commentaire" phpName="Commentaire" type="VARCHAR" size="200"/>
+    <column name="referenceReservation" phpName="Referencereservation" type="VARCHAR" size="20"/>
     <foreign-key foreignTable="utilisateur" name="fk_pers">
       <reference local="codeUtilisateur" foreign="codeUtilisateur"/>
     </foreign-key>
@@ -159,6 +160,7 @@
     <column name="profil" phpName="Profil" type="CHAR" sqlType="enum('client','gestionnaire')" required="true" defaultValue="client"/>
     <column name="nombreDeTentativesDeConnexion" phpName="Nombredetentativesdeconnexion" type="TINYINT" required="true" defaultValue="0"/>
     <column name="derniereTentativeDeConnexionNonValide" phpName="Dernieretentativedeconnexionnonvalide" type="DATETIME"/>
+    <column name="totp_secret" phpName="TotpSecret" type="VARCHAR" size="60"/>
     <foreign-key foreignTable="pays" name="fk_perspays">
       <reference local="codePays" foreign="codePays"/>
     </foreign-key>

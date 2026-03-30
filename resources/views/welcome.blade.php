@@ -54,13 +54,16 @@
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="{{ route('r-consultationAssurance')}}">Consulter les assurances</a></li>
                                 <li><a class="dropdown-item" href="{{ route('r-saisirAssurance')}}">Ajouter une assurance</a></li>
+                                <li><a class="dropdown-item" href="{{ route('r-consulterSouscriptionAssurance')}}">Consulter les souscription d'assurance</a></li>
                             </ul>
                         </li>
                         
                     </ul>         
                 </div>
                 <div class="me-3 ">
+                    <form class="form-horizontal" method="POST" action="{{ route('r-deconnexion') }}">
                     <a class="btn btn-primary btn-sm" href="{{route('r-deconnexion')}}" role="button">Déconnexion</a>
+                    </form>
                     
                 </div>
                 @endif
